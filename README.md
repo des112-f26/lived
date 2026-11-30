@@ -1,29 +1,38 @@
-# DES112 Project
+# LIVED — time as it was lived
 
-## Getting started
+An experimental, interactive website about how time is lived, felt and remembered.
 
-1. Click **Code → Codespaces → Create codespace on main**.
-2. When it opens, a live preview of your site opens in a tab. It reloads every time you save a file in `site/`.
-   - If the preview tab doesn't appear, go to the **Ports** tab in the bottom panel, right-click **Site preview (8080)**, and choose **Preview in Editor**.
-   - If port 8080 isn't listed, run `live-server site --port=8080 --no-browser` in the terminal.
-3. Open the terminal and run `claude`, then log in with your Claude account.
-4. Edit files in `site/`. Commit and push to publish.
+Static HTML, CSS and JavaScript only. No libraries, no frameworks, no build step.
 
-## Turn on your published site (one time)
-
-1. In your repo on GitHub, go to **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Under **Visibility**, choose **Public** and click **Save**. If it stays **Private**, your site gets a random address that only signed-in class members can open.
-4. Go to the **Actions** tab, open **Deploy Pages**, and click **Run workflow** to publish right away.
-
-## Your published site
-
-After each push to `main`, your site is published at:
+## Files
 
 ```
-https://des112-f26.github.io/<this-repo-name>/
+site/
+  index.html   page structure and the interface markup (inside <template id="lived-template">)
+  style.css    styles and animations
+  script.js    all behaviour: settings, a small template runtime, and the LIVED component
 ```
 
-Check the **Actions** tab if a deploy fails.
+There are no image files. Every painting is generated in the browser with the Canvas 2D API.
+Fonts (Instrument Serif, Inter Tight, JetBrains Mono) load from Google Fonts.
 
-> Your published site is public. Don't put personal information on it.
+## Run it
+
+Open `site/index.html` in a browser, or serve the folder:
+
+```
+cd site
+python3 -m http.server 8000
+```
+
+In GitHub Codespaces, open the forwarded port 8000 from the Ports tab.
+
+## Settings
+
+The intro settings are at the top of `script.js` in `CONFIG` (the word, tagline, word size,
+font, colour, ring speed, tilt, ring size, card size, orbit line).
+
+## Data
+
+Moments are saved only in the visitor's browser (`localStorage`, keys `lived-v1` and
+`lived-more-v1`). Nothing is sent to a server. Sample moments are created on first visit.
